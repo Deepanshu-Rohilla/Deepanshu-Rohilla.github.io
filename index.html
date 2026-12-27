@@ -246,7 +246,8 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
 .thumb .play::after { content: ""; position: absolute; left: 12px; top: 6px; border-left: 9px solid var(--on-box); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
 
 @media (max-width: 600px) {
-  .video { grid-template-columns: 96px minmax(0, 1fr); }
+  nav { flex-wrap: wrap; gap: 0 3px; font-size: 12px; }
+  .book.video { grid-template-columns: 96px minmax(0, 1fr); }
   .thumb { width: 96px; }
   .book { grid-template-columns: 52px minmax(0, 1fr); gap: 14px; }
   .cover { width: 52px; }
@@ -277,6 +278,7 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
       <a href="#writing">writing</a><span class="sep">/</span>
       <a href="#reading">reading</a><span class="sep">/</span>
       <a href="#watching">watching</a><span class="sep">/</span>
+      <a href="#music">music</a><span class="sep">/</span>
       <a href="#about">about</a>
     </nav>
   </header>
@@ -452,6 +454,24 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
           <div class="by">Scene from the film jOBS · YouTube</div>
           <p class="d">Steve Jobs reading the "crazy ones" lines to his team. It's the idea my sister and I keep coming back to: the people who changed the world were no different from you, so you're free to push it forward too.</p>
           <a class="buy" href="https://www.youtube.com/watch?v=0bgr0KjMijQ" target="_blank" rel="noopener">on youtube ↗</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="sec" id="music" aria-labelledby="h-music">
+    <div class="sec-head"><h2 id="h-music"><span>06</span> music</h2></div>
+    <ul class="books videos">
+      <li class="book video">
+        <a class="thumb" href="https://www.youtube.com/watch?v=nv_2rz5BFDA" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+          <img src="https://i.ytimg.com/vi/nv_2rz5BFDA/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" onerror="this.remove()">
+          <span class="play"></span>
+        </a>
+        <div class="book-body">
+          <div class="book-top"><a class="t link" href="https://www.youtube.com/watch?v=nv_2rz5BFDA" target="_blank" rel="noopener">Just Thinking...Retro Jazz</a></div>
+          <div class="by">Pause,maybe? · YouTube</div>
+          <p class="d">my go to while locking in</p>
+          <a class="buy" href="https://www.youtube.com/watch?v=nv_2rz5BFDA" target="_blank" rel="noopener">on youtube ↗</a>
         </div>
       </li>
     </ul>
