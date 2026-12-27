@@ -347,8 +347,8 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
     <div class="year">
       <div class="yr-label">2026</div>
       <ul class="posts">
-        <li><a href="#my-optimism-about-india">
-          <span class="t">My optimism about India<span class="new">new</span></span><span class="date">Dec 2026</span>
+        <li><a href="#my-pessimism-about-india">
+          <span class="t">My pessimism about India<span class="new">new</span></span><span class="date">Dec 2026</span>
           <span class="d">After my recent visit to India, I've become super pessimistic on India's future.</span>
         </a></li>
         <li><a href="#if-poem">
@@ -389,7 +389,7 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
         </div>
       </li>
       <li class="book">
-        <a class="cover cover-text" href="https://www.amazon.com/s?k=The+Most+Interesting+People+You%27ve+Never+Heard+Of+Riley+Knight" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span class="ct" style="font-size:10px">The Most Interesting People You've Never Heard Of</span></a>
+        <a class="cover" href="https://www.amazon.com/s?k=The+Most+Interesting+People+You%27ve+Never+Heard+Of+Riley+Knight" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="img/book-interesting.jpg" alt="" width="159" height="243" loading="lazy"></a>
         <div class="book-body">
           <div class="book-top"><a class="t link" href="https://www.amazon.com/s?k=The+Most+Interesting+People+You%27ve+Never+Heard+Of+Riley+Knight" target="_blank" rel="noopener">The Most Interesting People You've Never Heard Of</a></div>
           <div class="by">Riley Knight · 2026</div>
@@ -519,12 +519,12 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
     <a class="back link" href="#all-writing">← all writing</a>
   </article>
 
-  <article class="post-view" id="my-optimism-about-india" aria-labelledby="my-optimism-about-india-title" hidden>
+  <article class="post-view" id="my-pessimism-about-india" aria-labelledby="my-pessimism-about-india-title" hidden>
   <a class="back link" href="#all-writing">← all writing</a>
 
   <header class="post-head">
     <p class="kicker">note</p>
-    <h1 id="my-optimism-about-india-title">My optimism about India</h1>
+    <h1 id="my-pessimism-about-india-title">My pessimism about India</h1>
     <p class="byline">Deepanshu Rohilla · December 2026</p>
   </header>
 
@@ -552,6 +552,31 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
     <figcaption>Drawn from feeling, not measured.</figcaption>
   </figure>
   <p>I&#39;ll update it if anything changes.</p>
+  <h2>1. Reasons no one can deny (not even your jingoistic uncle)</h2>
+  <p class="muted">If someone doesn&#39;t agree with this, the case is beyond repair</p>
+  <ol>
+    <li>Poor primary education (All government + most private schools)</li>
+    <li>Poor healthcare (All government + most private hospitals)</li>
+    <li>Broken police system</li>
+    <li>Broken legal system</li>
+  </ol>
+  <h2>2. Reasons we&#39;ve accepted/found workaround (still a blocker)</h2>
+  <ol>
+    <li>Poor intra-city infra (road, walkways, parks)</li>
+    <li>Poor food quality</li>
+    <li>Poor garbage management</li>
+  </ol>
+  <h2>3. Reasons which have a fair justification (still a blocker)</h2>
+  <p>All the list items here will have a past example that may have shaped this opinion. But that is still a blocker for progress.</p>
+  <ol>
+    <li>Treating business owners as bad people</li>
+    <li>Not trusting the government process</li>
+  </ol>
+  <h2>4. Reasons around civic sense and general education</h2>
+  <p class="muted">Probably the biggest blocker to progress. Very difficult to tie it directly to economic markers like GDP and stuff. But I&#39;ll take a shot</p>
+  <ol>
+    <li>Poor driving sense (more accidents, higher need of infra, general rage and bad mood etc.). Lane based driving (lanes with speed ranges, even a lower speed limit) reduces the need for more lanes. Imagine in India, having one lane where everyone <strong>has</strong> to drive at at least 120 kmph. You can reduce the lane requirement by at least 1 for all the highways.</li>
+  </ol>
   </div>
 
   <a class="back link" href="#all-writing">← all writing</a>
@@ -692,6 +717,7 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
 
   function route() {
     var h = location.hash.replace('#', '');
+    if (h === 'my-optimism-about-india') h = 'my-pessimism-about-india'; // old link to a renamed post
     var post = posts.filter(function (p) { return p.id === h; })[0];
     posts.forEach(function (p) { p.hidden = p !== post; });
     home.hidden = !!post;
