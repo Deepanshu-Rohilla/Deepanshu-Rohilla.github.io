@@ -126,6 +126,9 @@ nav .sep { color: var(--line); }
 .posts a:hover .t { color: var(--box); }
 .posts .date { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .posts .d { grid-column: 1 / -1; font-size: 12.5px; line-height: 18px; color: var(--ink-2); max-width: 62ch; }
+.more { align-self: flex-start; font-size: 13px; padding: 7px 14px; color: var(--box); border: 1px solid var(--box); }
+.more:hover { background: var(--box); color: var(--on-box); }
+.more[hidden] { display: none; }
 .new { font-size: 10.5px; font-weight: 500; color: var(--box); border: 1px solid var(--box); padding: 0 4px; margin-left: 8px; vertical-align: 1px; }
 
 .note { font-size: 12px; line-height: 18px; color: var(--ink-2); }
@@ -355,6 +358,7 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
         </a></li>
       </ul>
     </div>
+    <a class="more" href="#all-writing" hidden>view more →</a>
   </section>
 
   <section class="sec" id="reading" aria-labelledby="h-reading">
@@ -428,8 +432,17 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
 
   </div>
 
+  <!-- Full list of posts. Filled by the script below from the homepage list, so a new post is added in one place only. -->
+  <article class="post-view" id="all-writing" aria-labelledby="all-writing-title" hidden>
+    <a class="back link" href="#home">← home</a>
+    <header class="post-head">
+      <h1 id="all-writing-title">All writing</h1>
+    </header>
+    <div class="all-list"></div>
+  </article>
+
   <article class="post-view" id="siblings" aria-labelledby="siblings-title" hidden>
-    <a class="back link" href="#writing">← all writing</a>
+    <a class="back link" href="#all-writing">← all writing</a>
 
     <header class="post-head">
       <p class="kicker">note · family</p>
@@ -459,11 +472,11 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
       </figure>
     </div>
 
-    <a class="back link" href="#writing">← all writing</a>
+    <a class="back link" href="#all-writing">← all writing</a>
   </article>
 
   <article class="post-view" id="self-note" aria-labelledby="self-note-title" hidden>
-    <a class="back link" href="#writing">← all writing</a>
+    <a class="back link" href="#all-writing">← all writing</a>
 
     <header class="post-head">
       <p class="kicker">note · to self</p>
@@ -479,11 +492,11 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
       </figure>
     </div>
 
-    <a class="back link" href="#writing">← all writing</a>
+    <a class="back link" href="#all-writing">← all writing</a>
   </article>
 
   <article class="post-view" id="my-optimism-about-india" aria-labelledby="my-optimism-about-india-title" hidden>
-  <a class="back link" href="#writing">← all writing</a>
+  <a class="back link" href="#all-writing">← all writing</a>
 
   <header class="post-head">
     <p class="kicker">note</p>
@@ -517,11 +530,11 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
   <p>I&#39;ll update it if anything changes.</p>
   </div>
 
-  <a class="back link" href="#writing">← all writing</a>
+  <a class="back link" href="#all-writing">← all writing</a>
   </article>
 
   <article class="post-view" id="if-poem" aria-labelledby="if-poem-title" hidden>
-    <a class="back link" href="#writing">&larr; all writing</a>
+    <a class="back link" href="#all-writing">&larr; all writing</a>
 
     <header class="post-head">
       <p class="kicker">note &middot; poem</p>
@@ -538,11 +551,11 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
       </figure>
     </div>
 
-    <a class="back link" href="#writing">&larr; all writing</a>
+    <a class="back link" href="#all-writing">&larr; all writing</a>
   </article>
 
   <article class="post-view" id="pet-peeves" aria-labelledby="pet-peeves-title" hidden>
-    <a class="back link" href="#writing">← all writing</a>
+    <a class="back link" href="#all-writing">← all writing</a>
 
     <header class="post-head">
       <p class="kicker">note · ongoing list</p>
@@ -575,11 +588,11 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
       <p class="muted small">More to come.</p>
     </div>
 
-    <a class="back link" href="#writing">← all writing</a>
+    <a class="back link" href="#all-writing">← all writing</a>
   </article>
 
   <article class="post-view" id="manifestation" aria-labelledby="manifestation-title" hidden>
-    <a class="back link" href="#writing">← all writing</a>
+    <a class="back link" href="#all-writing">← all writing</a>
 
     <header class="post-head">
       <p class="kicker">essay · bci + robotics</p>
@@ -627,7 +640,7 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
       <p class="closer">The entire physical world is just one thought away.</p>
     </div>
 
-    <a class="back link" href="#writing">← all writing</a>
+    <a class="back link" href="#all-writing">← all writing</a>
   </article>
 
   <footer>
@@ -640,6 +653,15 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
 (function () {
   var home = document.getElementById('home-view');
   var posts = Array.prototype.slice.call(document.querySelectorAll('article.post-view'));
+  // The homepage shows the newest 3 posts; #all-writing gets the full list.
+  var SHOW = 3;
+  var writing = document.getElementById('writing');
+  var allList = document.querySelector('#all-writing .all-list');
+  Array.prototype.forEach.call(writing.querySelectorAll('.year'), function (y) { allList.appendChild(y.cloneNode(true)); });
+  Array.prototype.forEach.call(writing.querySelectorAll('.posts li'), function (li, i) { li.hidden = i >= SHOW; });
+  Array.prototype.forEach.call(writing.querySelectorAll('.year'), function (y) { y.hidden = !y.querySelector('.posts li:not([hidden])'); });
+  writing.querySelector('.more').hidden = writing.querySelectorAll('.posts li').length <= SHOW;
+
   function route() {
     var h = location.hash.replace('#', '');
     var post = posts.filter(function (p) { return p.id === h; })[0];
