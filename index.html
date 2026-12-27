@@ -129,19 +129,21 @@ nav .sep { color: var(--line); }
 .more { align-self: flex-start; font-size: 13px; padding: 7px 14px; color: var(--box); border: 1px solid var(--box); }
 .more:hover { background: var(--box); color: var(--on-box); }
 .more[hidden] { display: none; }
-/* All writing: column pinned to the left, posts on a timeline */
+/* All writing and All reading: column pinned to the left, entries on a timeline */
 body.left .wrap { max-width: 640px; margin-left: clamp(0px, 4vw - 16px, 40px); }
 .all-list { list-style: none; margin: 0; padding: 4px 0 0 30px; position: relative; display: flex; flex-direction: column; gap: 14px; }
 .all-list::before { content: ""; position: absolute; left: 3px; top: 0; bottom: 0; width: 1px; background: linear-gradient(transparent, var(--line) 20px); }
 .all-list li { position: relative; }
 .all-list li::before { content: ""; position: absolute; left: -30px; top: 17px; width: 7px; height: 7px; background: var(--box); box-shadow: 0 0 0 3px var(--paper); }
-.all-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 9px 14px; border: 1px solid transparent; }
-.all-list a:hover { border-color: var(--line); background: #fbfbf8; }
-.all-list li.latest a { border-color: var(--ink); background: #fff; box-shadow: 3px 3px 0 var(--ink); }
-.all-list .t { font-weight: 600; }
-.all-list a:hover .t { color: var(--box); }
-.all-list .date { font-size: 12px; color: var(--ink-2); }
-.all-list .d { grid-column: 1 / -1; font-size: 12.5px; line-height: 18px; color: var(--ink-2); }
+#all-writing .all-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 9px 14px; border: 1px solid transparent; }
+#all-writing .all-list a:hover { border-color: var(--line); background: #fbfbf8; }
+#all-writing .all-list li.latest a { border-color: var(--ink); background: #fff; box-shadow: 3px 3px 0 var(--ink); }
+#all-writing .all-list .t { font-weight: 600; }
+#all-writing .all-list a:hover .t { color: var(--box); }
+#all-writing .all-list .date { font-size: 12px; color: var(--ink-2); }
+#all-writing .all-list .d { grid-column: 1 / -1; font-size: 12.5px; line-height: 18px; color: var(--ink-2); }
+.all-books .book { padding: 9px 0; }
+.all-books .book + .book { border-top: 0; }
 .new { font-size: 10.5px; font-weight: 500; color: var(--box); border: 1px solid var(--box); padding: 0 4px; margin-left: 8px; vertical-align: 1px; }
 
 .note { font-size: 12px; line-height: 18px; color: var(--ink-2); }
@@ -258,7 +260,7 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
   .profile h1 { font-size: 32px; line-height: 36px; }
   .cols, .featured { grid-template-columns: minmax(0, 1fr); }
   .year { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .posts a, .all-list a { grid-template-columns: minmax(0, 1fr); }
+  .posts a, #all-writing .all-list a { grid-template-columns: minmax(0, 1fr); }
   .all-list { padding-left: 20px; }
   .all-list li::before { left: -20px; }
 }
@@ -434,6 +436,7 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
         </div>
       </li>
     </ul>
+    <a class="more" href="#all-reading" hidden>view more →</a>
   </section>
 
   <section class="sec" id="watching" aria-labelledby="h-watching">
@@ -463,6 +466,16 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
       <h1 id="all-writing-title">All writing</h1>
     </header>
     <ul class="all-list"></ul>
+  </article>
+
+  <!-- Full list of books. Filled by the script below from the homepage list. -->
+  <article class="post-view" id="all-reading" aria-labelledby="all-reading-title" hidden>
+    <a class="back link" href="#home">← home</a>
+    <header class="post-head">
+      <h1 id="all-reading-title">All reading</h1>
+      <p class="byline">Books I recommend</p>
+    </header>
+    <ul class="all-list all-books"></ul>
   </article>
 
   <article class="post-view" id="siblings" aria-labelledby="siblings-title" hidden>
@@ -715,13 +728,20 @@ ol.timeline .when { font-size: 12px; color: var(--box); font-variant-numeric: ta
   Array.prototype.forEach.call(writing.querySelectorAll('.year'), function (y) { y.hidden = !y.querySelector('.posts li:not([hidden])'); });
   writing.querySelector('.more').hidden = writing.querySelectorAll('.posts li').length <= SHOW;
 
+  // Same for books: first 3 on the homepage, full list in #all-reading.
+  var reading = document.getElementById('reading');
+  var allBooks = document.querySelector('.all-books');
+  var books = reading.querySelectorAll('.book');
+  Array.prototype.forEach.call(books, function (b, i) { allBooks.appendChild(b.cloneNode(true)); b.hidden = i >= SHOW; });
+  reading.querySelector('.more').hidden = books.length <= SHOW;
+
   function route() {
     var h = location.hash.replace('#', '');
     if (h === 'my-optimism-about-india') h = 'my-pessimism-about-india'; // old link to a renamed post
     var post = posts.filter(function (p) { return p.id === h; })[0];
     posts.forEach(function (p) { p.hidden = p !== post; });
     home.hidden = !!post;
-    document.body.classList.toggle('left', h === 'all-writing');
+    document.body.classList.toggle('left', h === 'all-writing' || h === 'all-reading');
     if (post) { window.scrollTo(0, 0); return; }
     var el = h && document.getElementById(h);
     if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
